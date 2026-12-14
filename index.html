@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="RINA Capital, LLC is a Cincinnati-based quantitative, long-bias equity hedge fund focused on long-term capital appreciation and risk management.">
+  <title>RINA Capital, LLC | Quantitative, Long-Bias Equity Hedge Fund</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0d1526;
+      --navy2: #111d33;
+      --navy3: #162040;
+      --card: #172034;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #c9a84c;
+      --gold2: #e2c579;
+      --green: #4ade80;
+      --red: #f87171;
+      --fg: #e8edf5;
+      --muted: #8fa3c0;
+      --accent: #4a90d9;
+    }
+
+    *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--fg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 21, 38, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 max(24px, env(safe-area-inset-left, 0px));
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo-wrap {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .logo-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #0d1526;
+    }
+    .logo-text span { color: #9e7d26; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a.nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.42rem 1.05rem;
+      border-radius: 4px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      font-size: 0.82rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a.nav-cta:hover { background: rgba(201, 168, 76, 0.12); color: var(--gold2); }
+
+    /* SECTIONS & TYPOGRAPHY */
+    section { padding: 100px max(24px, env(safe-area-inset-left, 0px)); }
+    .inner { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+    h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); line-height: 1.12; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      max-width: 780px;
+      line-height: 1.75;
+    }
+    .section-sub-block { margin-bottom: 3rem; }
+
+    /* HERO */
+    #hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding-top: 120px;
+      background: radial-gradient(80% 60% at 50% 0%, rgba(74, 144, 217, 0.08) 0%, transparent 70%);
+    }
+    #hero .inner { width: 100%; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 1.5rem 0 1rem;
+      max-width: 560px;
+      line-height: 1.75;
+    }
+    .hero-benchmark {
+      font-size: 0.88rem;
+      color: var(--fg);
+      margin-bottom: 2.25rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--gold);
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-visual { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.7rem;
+    }
+    .pillar-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+    .pillar-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-bottom: 0.4rem;
+    }
+    .pillar-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .recognition-list { list-style: none; margin-top: 0.5rem; }
+    .recognition-list li {
+      font-size: 0.88rem;
+      color: var(--fg);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .recognition-list li:last-child { border-bottom: none; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: rgb(13, 21, 38);
+      padding: 0.75rem 1.75rem;
+      border-radius: 5px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--gold2); }
+
+    /* APPROACH */
+    #approach { background: var(--navy2); }
+    .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .strat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+    .strat-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.85rem;
+    }
+    .tag-blue  { background: rgba(74, 144, 217, 0.15); color: var(--accent); }
+    .tag-gold  { background: rgba(201, 168, 76, 0.15); color: var(--gold); }
+    .tag-green { background: rgba(74, 222, 128, 0.12); color: var(--green); }
+    .tag-red   { background: rgba(248, 113, 113, 0.12); color: rgb(252, 165, 165); }
+    .strat-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.65rem; color: var(--fg); }
+    .strat-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .strat-card p + p { margin-top: 0.65rem; }
+
+    /* RISK PROFILE */
+    #risk { background: var(--navy); }
+    .risk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .risk-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid rgba(248, 113, 113, 0.5);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+    }
+    .risk-card h3 { font-size: 0.98rem; font-weight: 600; color: var(--fg); margin-bottom: 0.45rem; }
+    .risk-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+    .risk-note { margin-top: 1.5rem; font-size: 0.88rem; color: var(--muted); }
+
+    /* TEAM */
+    #people { background: var(--navy2); }
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+    }
+    .team-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .team-role {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .team-bio { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .team-bio p + p { margin-top: 0.75rem; }
+    .alignment-banner {
+      background: var(--card);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: 10px;
+      padding: 1.5rem 1.8rem;
+    }
+    .alignment-banner h3 { font-size: 1rem; font-weight: 600; color: var(--gold); margin-bottom: 0.4rem; }
+    .alignment-banner p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    /* CONTACT */
+    #contact { background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2rem; align-items: start; }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+    }
+    .contact-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .contact-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; }
+    .contact-row { display: flex; gap: 0.75rem; margin-bottom: 0.95rem; align-items: flex-start; }
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      min-width: 95px;
+      font-weight: 600;
+      padding-top: 0.15rem;
+    }
+    .contact-val { font-size: 0.9rem; color: var(--fg); line-height: 1.5; }
+    .contact-val a { color: var(--fg); text-decoration: none; }
+    .contact-val a:hover { color: var(--gold); }
+
+    /* FORM */
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 95px; }
+    .form-status {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: var(--green);
+      font-size: 0.85rem;
+    }
+    .form-status.error {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.3);
+      color: rgb(252, 165, 165);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 3rem max(24px, env(safe-area-inset-left, 0px));
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-disclaimer { margin-top: 0.85rem; line-height: 1.65; opacity: 0.85; }
+
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .strategy-grid, .risk-grid, .team-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      section { padding-top: 72px; padding-bottom: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Primary">
+    <div class="nav-inner">
+      <a class="logo-wrap" href="#hero" aria-label="RINA Capital home">
+        <span class="logo-text">RINA <span>CAPITAL</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#approach">Investment Approach</a>
+        <a href="#risk">Risk Profile</a>
+        <a href="#people">People</a>
+        <a class="nav-cta" href="#contact">Request Information</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <div class="inner">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">RINA Capital, LLC</p>
+            <h1>A Quantitative, Long-Bias Equity Hedge Fund</h1>
+            <p class="hero-sub">A systematic, quantitative investment strategy focused on long-term capital appreciation and risk management. RINA Capital LLC employs a quantitative, systematic investment approach designed to identify investment opportunities in the U.S. equity markets, combining proprietary algorithmic models with discretionary management oversight to adapt to changing market conditions.</p>
+            <p class="hero-benchmark">The Fund's investment approach is benchmarked against the NASDAQ 100 and S&amp;P 500.</p>
+            <div class="hero-buttons">
+              <a class="btn" href="#contact">Request Information</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="pillar-card">
+              <p class="pillar-label">Third-Party Performance Recognition</p>
+              <p class="pillar-title">BarclayHedge Rankings</p>
+              <p class="pillar-sub">The Fund has received performance rankings from BarclayHedge, including:</p>
+              <ul class="recognition-list">
+                <li>Top 5 ranking during its first year.</li>
+                <li>Top 10 ranking over the three-year period.</li>
+                <li>Risk-Adjusted Performance</li>
+              </ul>
+            </div>
+            <div class="pillar-card">
+              <p class="pillar-label">Core Mandate</p>
+              <p class="pillar-title">U.S. Equity &amp; Volatility Focus</p>
+              <p class="pillar-sub">Proprietary algorithmic models paired with active management oversight to balance long-term capital growth and dynamic exposure control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="inner">
+        <div class="section-sub-block">
+          <p class="eyebrow">Investment Approach</p>
+          <h2>Quantitative and Systematic Investment Strategy</h2>
+          <p class="section-sub">RINA Capital employs a quantitative investment strategy designed to identify market opportunities through proprietary algorithms, systematic execution, and active management oversight. The investment process combines automated model-driven strategies with discretionary adjustments based on market conditions, volatility, and portfolio risk.</p>
+        </div>
+
+        <div class="strategy-grid">
+          <div class="strat-card">
+            <span class="strat-tag tag-blue">01 / Automation</span>
+            <h3>Quantitative and Automated Strategies</h3>
+            <p>Proprietary algorithms are used to identify investment opportunities, select strategies, and determine position sizing.</p>
+            <p>The systematic investment process is designed to apply consistent analytical criteria while adapting portfolio exposure to changing market conditions.</p>
+          </div>
+          <div class="strat-card">
+            <span class="strat-tag tag-gold">02 / Governance</span>
+            <h3>Discretionary Management Oversight</h3>
+            <p>Systematic strategies are supplemented by management judgment.</p>
+            <p>The discretionary overlay considers market regimes, volatility conditions, model signals, and portfolio risk exposure in determining appropriate positioning.</p>
+          </div>
+          <div class="strat-card">
+            <span class="strat-tag tag-green">03 / Allocation</span>
+            <h3>Primary Investment Instruments</h3>
+            <p>The Fund primarily employs long-bias equity and volatility strategies using exchange-traded funds correlated with the NASDAQ 100 and S&amp;P 500.</p>
+            <p>Options may be used for hedging purposes, with selected individual equities serving as supplemental positions.</p>
+          </div>
+          <div class="strat-card">
+            <span class="strat-tag tag-red">04 / Controls</span>
+            <h3>Risk Management</h3>
+            <p>The investment process incorporates volatility-sensitive positioning and position-sizing methodologies. The Fund evaluates market volatility, including VIX-related measures, in determining portfolio exposure. Under certain lower-volatility conditions, the Fund may reduce exposure.</p>
+            <p>These techniques are intended to manage portfolio risk but cannot eliminate market risk or prevent investment losses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="risk">
+      <div class="inner">
+        <div class="section-sub-block">
+          <p class="eyebrow">Risk Profile</p>
+          <h2>Risk Management and Portfolio Volatility</h2>
+          <p class="section-sub">The Fund seeks to balance investment returns with active consideration of portfolio risk. Its quantitative models and discretionary management process are designed to respond to changing market conditions and adjust portfolio exposure accordingly. Nevertheless, the Fund's investment strategy involves substantial risks, and there can be no assurance that its risk management techniques will be effective.</p>
+        </div>
+
+        <p class="eyebrow">Principal Investment Risks</p>
+        <div class="risk-grid">
+          <div class="risk-card">
+            <h3>Equity Market Risk</h3>
+            <p>The Fund invests primarily in instruments correlated with the NASDAQ 100 and S&amp;P 500. A decline in equity markets may adversely affect the Fund's investments and result in substantial losses.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Leverage Risk</h3>
+            <p>The Fund invests in leveraged instruments. Leverage may magnify investment gains and losses and may result in losses exceeding those that would otherwise occur without leverage.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Options and Derivatives Risk</h3>
+            <p>Options and other derivative instruments may involve substantial risks, including volatility, time decay, liquidity limitations, and the possibility that hedging strategies will not perform as anticipated.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Volatility Risk</h3>
+            <p>The Fund's quantitative strategies incorporate volatility-sensitive investment decisions. Changes in volatility may occur rapidly and may adversely affect the performance of those strategies.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Model and Technology Risk</h3>
+            <p>The Fund relies on proprietary quantitative models and technology infrastructure. Errors in models, assumptions, data, software, or execution systems may adversely affect investment results.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Liquidity Risk</h3>
+            <p>Certain investments may become difficult to sell or may experience significant price fluctuations during periods of market stress. The Fund's ability to meet redemption requests may be affected by market conditions and the liquidity of its investments.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Concentration Risk</h3>
+            <p>The Fund's investment strategy has substantial exposure to North American equity markets and instruments correlated with the NASDAQ 100 and S&amp;P 500. The portfolio may therefore be adversely affected by developments affecting those markets.</p>
+          </div>
+          <div class="risk-card">
+            <h3>Loss of Capital</h3>
+            <p>An investment in the Fund is speculative and involves a high degree of risk. Investors may lose some or all of their invested capital.</p>
+          </div>
+        </div>
+        <p class="risk-note">Prospective investors should carefully consider these risks and the additional risks described in the Fund's offering documents.</p>
+      </div>
+    </section>
+
+    <section id="people">
+      <div class="inner">
+        <div class="section-sub-block">
+          <p class="eyebrow">People</p>
+          <h2>Founders and Principals</h2>
+          <p class="section-sub">RINA Capital is led by its two founding principals with backgrounds in quantitative research, software development, technology, and investment strategy. Both principals invest their own capital in the Fund alongside investors.</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <h3 class="team-name">Leo Zamansky</h3>
+            <p class="team-role">Co-Principal | Chief Investment Officer</p>
+            <div class="team-bio">
+              <p>Leo Zamansky is the CIO and co-founder of RINA Capital and is also a principal of RINA Systems, LLC, which developed software for quantitative traders.</p>
+              <p>His professional work includes extensive research in empirical optimization, neural networks, and genetic algorithms for modeling and control systems.</p>
+              <p>He holds a Ph.D. in Automated Control Systems from Moscow State Technical University and is the author of more than 50 papers addressing optimization, graph theory, and computer networks.</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <h3 class="team-name">Terence Carr</h3>
+            <p class="team-role">Co-Principal | Technology and Strategy</p>
+            <div class="team-bio">
+              <p>Terence Carr participates in the design of trading strategies and oversees the Fund's software infrastructure and technology.</p>
+              <p>He led the development of RINA Systems' web-enabled client-server applications for Fortune 100 clients.</p>
+              <p>He was also the lead architect of Portfolio Maestro, a portfolio performance reporting, back-testing, optimization, and analytics platform acquired by TradeStation.</p>
+              <p>He holds a B.S. in Physics from Xavier University and an M.B.A. from the University of Pittsburgh.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alignment-banner">
+          <h3>Principal Investment</h3>
+          <p>Both principals invest personal capital in the Fund alongside outside investors, on identical terms.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="inner">
+        <div class="section-sub-block">
+          <p class="eyebrow">Next Steps</p>
+          <h2>Request Information</h2>
+          <p class="section-sub">RINA Capital is available to address inquiries from prospective investors who satisfy the applicable investor eligibility requirements. Additional information concerning the Fund, including its investment strategy, terms, and risk factors, is available through the Fund's offering documents. Prospective investors should review all offering materials carefully before making an investment decision.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Firm Details</h3>
+            <div class="contact-row">
+              <span class="contact-label">Fund</span>
+              <span class="contact-val">RINA Capital, LLC</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Manager</span>
+              <span class="contact-val">RINA Partners, LLC</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Principals</span>
+              <span class="contact-val">Leo Zamansky and Terence Carr</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Address</span>
+              <span class="contact-val">8180 Corporate Park Drive, Suite 140<br>Cincinnati, Ohio 45242</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Telephone</span>
+              <span class="contact-val"><a href="tel:+15136403726">(513) 640-3726</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <span class="contact-val"><a href="mailto:inquiries@rinacapital.com">inquiries@rinacapital.com</a></span>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>Request Information</h3>
+            <p class="contact-desc">Prospective investors may contact RINA Capital to request additional information.</p>
+            <form id="inquiryForm" novalidate>
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Telephone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message"></textarea>
+              </div>
+              <button type="submit" class="btn">Submit Inquiry</button>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; <span id="year">2026</span> RINA Capital, LLC. All Rights Reserved.</p>
+      <p class="footer-disclaimer">This website is for informational purposes only and does not constitute an offer to sell, a solicitation of an offer to buy, or a recommendation of any security, investment product, or advisory service. Any such offer or solicitation will be made only to qualified investors pursuant to confidential offering documents and in accordance with applicable securities laws.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('fullName').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+      var message = document.getElementById('message').value.trim();
+      var status = document.getElementById('formStatus');
+
+      status.style.display = 'block';
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        status.className = 'form-status error';
+        status.textContent = 'Please enter your name and a valid email address.';
+        return;
+      }
+
+      var subject = encodeURIComponent('Investor Information Request - ' + name);
+      var body = encodeURIComponent(
+        'Full Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Telephone: ' + phone + '\n\n' +
+        'Message:\n' + message
+      );
+      status.className = 'form-status';
+      status.textContent = 'Thank you. Opening your email program to send this to inquiries@rinacapital.com. If nothing opens, please email us directly.';
+      window.location.href = 'mailto:inquiries@rinacapital.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
